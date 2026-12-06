@@ -1,0 +1,244 @@
+{
+ "title": "Individual death claims of life insurers, 2024-25",
+ "source": "IRDAI Handbook on Indian Insurance Statistics 2024-25, Table 15 (published 03-02-2026)",
+ "url": "https://irdai.gov.in/document-detail?documentId=8658868",
+ "checked": "2026-12-06",
+ "industry": {
+  "claims": 1034455,
+  "paidPctNo": 97.82,
+  "paidPctAmt": 96.29,
+  "source": "IRDAI Annual Report 2024-25, Table I.11"
+ },
+ "insurers": [
+  {
+   "insurer": "LIC",
+   "claims": 869086,
+   "paid": 848145,
+   "paidPctNo": 97.59,
+   "paidPctAmt": 96.08,
+   "repudPctNo": 1.05,
+   "rejectedPctNo": 0.79,
+   "pendingPctNo": 0.55
+  },
+  {
+   "insurer": "Aditya Birla Sun Life",
+   "claims": 6361,
+   "paid": 6275,
+   "paidPctNo": 98.65,
+   "paidPctAmt": 96.22,
+   "repudPctNo": 1.26,
+   "rejectedPctNo": 0,
+   "pendingPctNo": 0.09
+  },
+  {
+   "insurer": "Bandhan",
+   "claims": 365,
+   "paid": 364,
+   "paidPctNo": 99.73,
+   "paidPctAmt": 99.8,
+   "repudPctNo": 0.27,
+   "rejectedPctNo": 0,
+   "pendingPctNo": 0
+  },
+  {
+   "insurer": "Ageas Federal",
+   "claims": 1145,
+   "paid": 1128,
+   "paidPctNo": 98.52,
+   "paidPctAmt": 95.83,
+   "repudPctNo": 1.22,
+   "rejectedPctNo": 0,
+   "pendingPctNo": 0.26
+  },
+  {
+   "insurer": "Aviva",
+   "claims": 754,
+   "paid": 747,
+   "paidPctNo": 99.07,
+   "paidPctAmt": 98.46,
+   "repudPctNo": 0.93,
+   "rejectedPctNo": 0,
+   "pendingPctNo": 0
+  },
+  {
+   "insurer": "Bajaj Allianz",
+   "claims": 14094,
+   "paid": 13994,
+   "paidPctNo": 99.29,
+   "paidPctAmt": 93.04,
+   "repudPctNo": 0.68,
+   "rejectedPctNo": 0,
+   "pendingPctNo": 0.03
+  },
+  {
+   "insurer": "Bharti Axa",
+   "claims": 2085,
+   "paid": 2068,
+   "paidPctNo": 99.18,
+   "paidPctAmt": 98.41,
+   "repudPctNo": 0.82,
+   "rejectedPctNo": 0,
+   "pendingPctNo": 0
+  },
+  {
+   "insurer": "Canara HSBC",
+   "claims": 2787,
+   "paid": 2771,
+   "paidPctNo": 99.43,
+   "paidPctAmt": 99.08,
+   "repudPctNo": 0.57,
+   "rejectedPctNo": 0,
+   "pendingPctNo": 0
+  },
+  {
+   "insurer": "Edelweiss Life",
+   "claims": 560,
+   "paid": 556,
+   "paidPctNo": 99.29,
+   "paidPctAmt": 98.34,
+   "repudPctNo": 0.71,
+   "rejectedPctNo": 0,
+   "pendingPctNo": 0
+  },
+  {
+   "insurer": "Future Generali",
+   "claims": 938,
+   "paid": 920,
+   "paidPctNo": 98.08,
+   "paidPctAmt": 96.25,
+   "repudPctNo": 1.49,
+   "rejectedPctNo": 0.43,
+   "pendingPctNo": 0
+  },
+  {
+   "insurer": "Godigit Life",
+   "claims": 3,
+   "paid": 0,
+   "paidPctNo": 0,
+   "paidPctAmt": 0,
+   "repudPctNo": 66.67,
+   "rejectedPctNo": 0,
+   "pendingPctNo": 33.33
+  },
+  {
+   "insurer": "HDFC Life",
+   "claims": 19729,
+   "paid": 19666,
+   "paidPctNo": 99.68,
+   "paidPctAmt": 97.96,
+   "repudPctNo": 0.29,
+   "rejectedPctNo": 0,
+   "pendingPctNo": 0.03
+  },
+  {
+   "insurer": "ICICI Prudential",
+   "claims": 12405,
+   "paid": 12319,
+   "paidPctNo": 99.31,
+   "paidPctAmt": 98.06,
+   "repudPctNo": 0.66,
+   "rejectedPctNo": 0,
+   "pendingPctNo": 0.03
+  },
+  {
+   "insurer": "India First",
+   "claims": 3706,
+   "paid": 3640,
+   "paidPctNo": 98.22,
+   "paidPctAmt": 95.98,
+   "repudPctNo": 1.65,
+   "rejectedPctNo": 0,
+   "pendingPctNo": 0.13
+  },
+  {
+   "insurer": "Kotak Mahindra",
+   "claims": 4678,
+   "paid": 4613,
+   "paidPctNo": 98.61,
+   "paidPctAmt": 95.88,
+   "repudPctNo": 1.33,
+   "rejectedPctNo": 0,
+   "pendingPctNo": 0.06
+  },
+  {
+   "insurer": "Axis Max Life",
+   "claims": 20225,
+   "paid": 20165,
+   "paidPctNo": 99.7,
+   "paidPctAmt": 97.39,
+   "repudPctNo": 0.3,
+   "rejectedPctNo": 0,
+   "pendingPctNo": 0
+  },
+  {
+   "insurer": "PNB Met Life",
+   "claims": 5639,
+   "paid": 5615,
+   "paidPctNo": 99.57,
+   "paidPctAmt": 99.3,
+   "repudPctNo": 0.43,
+   "rejectedPctNo": 0,
+   "pendingPctNo": 0
+  },
+  {
+   "insurer": "Pramerica Life",
+   "claims": 728,
+   "paid": 722,
+   "paidPctNo": 99.18,
+   "paidPctAmt": 97.87,
+   "repudPctNo": 0.55,
+   "rejectedPctNo": 0.14,
+   "pendingPctNo": 0.14
+  },
+  {
+   "insurer": "Reliance Nippon",
+   "claims": 8376,
+   "paid": 8286,
+   "paidPctNo": 98.93,
+   "paidPctAmt": 92.04,
+   "repudPctNo": 1.05,
+   "rejectedPctNo": 0,
+   "pendingPctNo": 0.01
+  },
+  {
+   "insurer": "SBI Life",
+   "claims": 44949,
+   "paid": 44205,
+   "paidPctNo": 98.34,
+   "paidPctAmt": 95.26,
+   "repudPctNo": 1.17,
+   "rejectedPctNo": 0,
+   "pendingPctNo": 0.37
+  },
+  {
+   "insurer": "Shriram",
+   "claims": 4852,
+   "paid": 4770,
+   "paidPctNo": 98.31,
+   "paidPctAmt": 81.71,
+   "repudPctNo": 1.4,
+   "rejectedPctNo": 0.14,
+   "pendingPctNo": 0.14
+  },
+  {
+   "insurer": "Star Union",
+   "claims": 2413,
+   "paid": 2385,
+   "paidPctNo": 98.84,
+   "paidPctAmt": 96.93,
+   "repudPctNo": 1.08,
+   "rejectedPctNo": 0,
+   "pendingPctNo": 0.08
+  },
+  {
+   "insurer": "Tata AIA",
+   "claims": 8577,
+   "paid": 8526,
+   "paidPctNo": 99.41,
+   "paidPctAmt": 98.38,
+   "repudPctNo": 0.57,
+   "rejectedPctNo": 0,
+   "pendingPctNo": 0.02
+  }
+ ]
+}

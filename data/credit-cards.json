@@ -1,0 +1,75 @@
+{
+  "title": "Credit cards: fees and reward rates from the issuing banks' own pages",
+  "checked": "2026-12-06",
+  "note": "Rates are the headline rates on the bank page. Monthly caps, excluded categories and point values can change; always read the bank's MITC before applying. Fees are plus 18% GST.",
+  "categories": ["amazon", "flipkart", "myntra", "foodDelivery", "bills", "onlineOther", "offline", "international", "fuel"],
+  "cards": [
+    {
+      "id": "hdfc-millennia", "name": "Millennia Credit Card", "bank": "HDFC Bank",
+      "url": "https://www.hdfc.bank.in/credit-cards/millennia-credit-card",
+      "joiningFee": 1000, "annualFee": 1000, "waiverSpend": 100000,
+      "monthlyInterest": null, "forexMarkup": null,
+      "rates": { "amazon": 0.05, "flipkart": 0.05, "myntra": 0.05, "foodDelivery": 0.05, "bills": 0.01, "onlineOther": 0.01, "offline": 0.01, "international": 0.01, "fuel": 0 },
+      "highlights": ["5% cashback on Amazon, Flipkart, Myntra, Tata CLiQ, Swiggy, Zomato, Uber, BookMyShow, Sony LIV, Cult.fit", "1% on other spends", "Rs 1,000 voucher or 1 lounge visit on Rs 1 lakh spend a quarter", "Cashback redeemable against statement: capped at 3,000 points a month"]
+    },
+    {
+      "id": "hdfc-regalia-gold", "name": "Regalia Gold Credit Card", "bank": "HDFC Bank",
+      "url": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
+      "joiningFee": 2500, "annualFee": 2500, "waiverSpend": null,
+      "monthlyInterest": null, "forexMarkup": 0.02,
+      "rates": null,
+      "highlights": ["Travel and reward-points card (point value depends on how you redeem)", "5X points at Myntra, Nykaa, Reliance Digital and more", "2% forex markup", "Up to 70% of flight / hotel bookings payable with points"]
+    },
+    {
+      "id": "sbi-cashback", "name": "CASHBACK SBI Card", "bank": "SBI Card",
+      "url": "https://www.sbicard.com/en/personal/credit-cards/cashback-sbi-card.html",
+      "joiningFee": 999, "annualFee": 999, "waiverSpend": 200000,
+      "monthlyInterest": 0.0375, "forexMarkup": 0.035,
+      "rates": { "amazon": 0.05, "flipkart": 0.05, "myntra": 0.05, "foodDelivery": 0.05, "bills": 0, "onlineOther": 0.05, "offline": 0.01, "international": 0, "fuel": 0 },
+      "highlights": ["5% cashback on online spends with no merchant restriction", "1% on offline spends", "No cashback on utilities, insurance, fuel, rent, wallets, education, jewellery, railways", "Cashback auto-credited to the card account"],
+      "extraSources": ["https://www.sbicard.com/en/most-important-terms-and-conditions.page"]
+    },
+    {
+      "id": "sbi-simplyclick", "name": "SimplyCLICK SBI Card", "bank": "SBI Card",
+      "url": "https://www.sbicard.com/en/personal/credit-cards/simplyclick-sbi-card.html",
+      "joiningFee": 499, "annualFee": 499, "waiverSpend": 100000,
+      "monthlyInterest": 0.0375, "forexMarkup": 0.035,
+      "rates": { "amazon": 0.0125, "flipkart": 0.0125, "myntra": 0.025, "foodDelivery": 0.025, "bills": 0.0025, "onlineOther": 0.0125, "offline": 0.0025, "international": 0.0025, "fuel": 0 },
+      "highlights": ["10X points (2.5%) at partners: Apollo 24x7, BookMyShow, Cleartrip, Dominos, Myntra, Netmeds, Swiggy, Yatra, Tata CLiQ and more", "5X (1.25%) on other online spends", "1 point per Rs 100 elsewhere; 4 points = Re 1", "Rs 500 Amazon e-gift card on paying the annual fee"]
+    },
+    {
+      "id": "icici-amazon-pay", "name": "Amazon Pay ICICI Bank Credit Card", "bank": "ICICI Bank",
+      "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card",
+      "joiningFee": 0, "annualFee": 0, "waiverSpend": 0,
+      "monthlyInterest": 0.0375, "forexMarkup": 0.0199,
+      "rates": { "amazon": 0.05, "flipkart": 0.01, "myntra": 0.01, "foodDelivery": 0.01, "bills": 0.01, "onlineOther": 0.01, "offline": 0.01, "international": 0, "fuel": 0 },
+      "amazonNonPrime": 0.03,
+      "highlights": ["5% on Amazon for Prime members, 3% without Prime", "2% on bills and recharges paid through Amazon Pay", "1% on other spends", "No reward points on education and international spends from 11 Oct 2025", "Invite-only"],
+      "extraSources": ["https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/tc-for-amazon-pay-credit-card.pdf"]
+    },
+    {
+      "id": "axis-flipkart", "name": "Flipkart Axis Bank Credit Card", "bank": "Axis Bank",
+      "url": "https://www.axis.bank.in/cards/credit-card/flipkart-axisbank-credit-card",
+      "joiningFee": 500, "annualFee": 500, "waiverSpend": null,
+      "monthlyInterest": null, "forexMarkup": null,
+      "rates": { "amazon": 0.01, "flipkart": 0.05, "myntra": 0.075, "foodDelivery": 0.01, "bills": 0.01, "onlineOther": 0.01, "offline": 0.01, "international": 0.01, "fuel": 0 },
+      "highlights": ["7.5% on Myntra (capped at Rs 4,000 a quarter)", "5% on Flipkart and Cleartrip", "4% at preferred merchants", "1% on other spends"]
+    },
+    {
+      "id": "axis-ace", "name": "ACE Credit Card", "bank": "Axis Bank",
+      "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
+      "joiningFee": 499, "annualFee": 499, "waiverSpend": null,
+      "monthlyInterest": null, "forexMarkup": null,
+      "rates": { "amazon": 0.015, "flipkart": 0.015, "myntra": 0.015, "foodDelivery": 0.04, "bills": 0.05, "onlineOther": 0.015, "offline": 0.015, "international": 0.015, "fuel": 0 },
+      "highlights": ["5% on electricity, internet, gas bills, DTH and mobile recharges paid through Google Pay", "4% on Swiggy, Zomato and Ola", "1.5% on other spends"]
+    },
+    {
+      "id": "idfc-first-millennia", "name": "FIRST Millennia Credit Card", "bank": "IDFC FIRST Bank",
+      "url": "https://www.idfcfirst.bank.in/credit-card/millennia",
+      "joiningFee": 0, "annualFee": 0, "waiverSpend": 0,
+      "monthlyInterest": null, "apr": "8.5% - 46.2% a year", "forexMarkup": 0,
+      "rates": null,
+      "highlights": ["Lifetime free (the fees table says NIL; a promo on the same page mentions Rs 199 + GST, so confirm at application)", "Zero forex markup", "Interest from 8.5% to 46.2% a year", "Reward points: 10X / 3X / 1X tiers"]
+    }
+  ]
+}

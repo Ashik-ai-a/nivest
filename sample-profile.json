@@ -1,0 +1,163 @@
+{
+  "person": {
+    "name": "Sample family",
+    "age": 32,
+    "retirementAge": 60,
+    "lifeExpectancy": 85,
+    "city": "metro",
+    "incomeStability": "stable",
+    "lifeStage": "married with children"
+  },
+  "spouse": {
+    "present": true,
+    "age": 30,
+    "working": false,
+    "yearlyNeedAfterYourRetirement": 600000
+  },
+  "children": [
+    {
+      "name": "Ira",
+      "age": 3,
+      "education": [
+        {
+          "perYear": 150000,
+          "fromYear": 1,
+          "toYear": 15
+        },
+        {
+          "perYear": 500000,
+          "fromYear": 16,
+          "toYear": 19
+        }
+      ],
+      "marriageCostToday": 1500000,
+      "marriageInYears": 22
+    }
+  ],
+  "parentsDependent": 0,
+  "income": {
+    "monthlyTakeHome": 150000,
+    "otherMonthly": 0,
+    "yearlyBonus": 100000,
+    "expectedRaise": 0.06
+  },
+  "expenses": {
+    "monthlyEssential": 60000,
+    "monthlyLifestyle": 20000,
+    "yourShareOfSpending": 0.25,
+    "retirementSpendingRatio": 1,
+    "expensesAtBeginning": true
+  },
+  "assets": {
+    "savingsAccount": 100000,
+    "fixedDeposits": 200000,
+    "debtFunds": 0,
+    "equityFunds": 300000,
+    "stocks": 0,
+    "ppfEpfNps": 400000,
+    "gold": 100000,
+    "homeYouLiveIn": 6000000,
+    "vehicles": 500000
+  },
+  "loans": [
+    {
+      "type": "home",
+      "outstanding": 4000000,
+      "annualRate": 0.085,
+      "yearsLeft": 18
+    }
+  ],
+  "creditCards": [
+    {
+      "name": "Card 1",
+      "balance": 40000,
+      "monthlyRate": 0.0375,
+      "paysFullEveryMonth": false
+    }
+  ],
+  "insurance": {
+    "termCover": 0,
+    "employerLifeCover": 1500000,
+    "healthCover": 0,
+    "employerHealthCover": 300000,
+    "traditionalPolicies": [
+      {
+        "name": "Endowment plan",
+        "yearlyPremium": 50000,
+        "premiumYearsLeft": 15,
+        "maturityValue": 1100000,
+        "yearsToMaturity": 15,
+        "sumAssured": 500000
+      }
+    ]
+  },
+  "goals": [
+    {
+      "name": "Car",
+      "costToday": 800000,
+      "years": 4,
+      "kind": "vehicle",
+      "priority": 3
+    },
+    {
+      "name": "Home renovation",
+      "costToday": 500000,
+      "years": 6,
+      "kind": "home",
+      "priority": 3
+    },
+    {
+      "name": "Foreign trip",
+      "costToday": 400000,
+      "years": 3,
+      "kind": "travel",
+      "priority": 4
+    }
+  ],
+  "current": {
+    "monthlySipNow": 10000,
+    "sipStepUp": 0.05
+  },
+  "rates": {
+    "inflation": 0.06,
+    "preRetirementReturn": 0.11,
+    "postRetirementReturn": 0.07,
+    "insuranceProceedsReturn": 0.08
+  },
+  "risk": {
+    "answers": {
+      "goal": 3,
+      "knowledge": 2,
+      "choice": 2,
+      "fall": 2,
+      "sleep": 2
+    }
+  },
+  "estate": {
+    "hasWill": false,
+    "nomineesUpdated": false
+  },
+  "tax": {
+    "regimeNow": "not sure",
+    "grossSalary": 2200000,
+    "basic": 1000000,
+    "hraReceived": 400000,
+    "rentPaid": 0,
+    "otherIncome": 30000,
+    "savingsInterest": 8000,
+    "sec80C": 150000,
+    "healthSelf": 0,
+    "homeLoanInterest": 340000,
+    "professionalTax": 2500,
+    "employerNps": 0
+  },
+  "cardSpend": {
+    "amazon": 6000,
+    "flipkart": 2000,
+    "foodDelivery": 3000,
+    "bills": 4000,
+    "onlineOther": 3000,
+    "offline": 15000,
+    "amazonPrime": true
+  }
+}

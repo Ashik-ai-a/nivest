@@ -1,0 +1,8 @@
+{
+  "name": "moneycompass",
+  "version": "0.1.0",
+  "description": "Personal financial planning engine: insurance, retirement, goals, debt, risk profile and portfolio maths",
+  "type": "module",
+  "private": true,
+  "scripts": { "test": "node --test test/*.test.js" }
+}

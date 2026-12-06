@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoneyCompass - engine test page</title>
+<style>body{font-family:system-ui,sans-serif;margin:16px;max-width:1100px}textarea{width:100%;height:320px;font-family:monospace}pre{white-space:pre-wrap}</style>
+</head>
+<body>
+<h1>MoneyCompass (engine test page, no design yet)</h1>
+<p>Change the numbers in the profile and press Run. Rates are decimals: 0.06 means 6%.</p>
+<textarea id="input"></textarea>
+<p><button id="run">Run</button> <button id="reset">Load sample</button></p>
+<pre id="out"></pre>
+<script type="module">
+import { buildPlan, fmt } from "./src/plan.js";
+const box = document.getElementById("input"), out = document.getElementById("out");
+const load = async () => { box.value = await (await fetch("./sample-profile.json")).text(); run(); };
+function run() {
+  let input; try { input = JSON.parse(box.value); } catch (e) { out.textContent = "The profile is not valid JSON: " + e.message; return; }
+  const r = buildPlan(input);
+  if (!r.ok) { out.textContent = "Please fix:\n- " + r.errors.join("\n- "); return; }
+  const L = [];
+  L.push(`MONEY HEALTH SCORE: ${r.score} / 100`, "");
+  L.push("WHAT TO DO, IN ORDER");
+  r.actions.forEach((a, i) => L.push(`${i + 1}. ${a.title}${a.amount ? " (Rs " + fmt(a.amount) + ")" : ""}\n   ${a.detail}`));
+  L.push("", "CASH FLOW (monthly)", `Income ${fmt(r.cashFlow.monthlyIncome)} | Spending ${fmt(r.cashFlow.monthlySpend)} | EMIs ${fmt(r.cashFlow.monthlyEmi)} | SIPs ${fmt(r.cashFlow.currentSip)} | Left over ${fmt(r.cashFlow.surplus)}`);
+  L.push(`Net worth ${fmt(r.netWorth.netWorth)} | Savings ratio ${(r.ratios.savingsRatio * 100).toFixed(1)}% | EMI / income ${(r.ratios.debtServiceRatio * 100).toFixed(1)}% | Emergency fund covers ${r.ratios.emergencyMonths.toFixed(1)} months`);
+  const li = r.insurance.life;
+  L.push("", "LIFE INSURANCE (needs method)", `Household after death PV ${fmt(li.pvHousehold)} + education ${fmt(li.pvEducation)} + one-time goals ${fmt(li.pvOneTime)} + spouse ${fmt(li.pvSpouse)} + loans ${fmt(li.loans)} - assets ${fmt(li.assets)} = need ${fmt(li.totalNeed)}`,
+    `Existing cover ${fmt(li.existingCover)} | Gap ${fmt(li.gap)} | Suggested term cover ${fmt(li.suggestedCover)} | Check: human life value ${fmt(r.insurance.humanLifeValue)}, 10x income ${fmt(r.insurance.incomeMultipleCheck)}`);
+  r.insurance.policies.forEach((p) => L.push(`Policy "${p.name}" yearly return: ${p.yearlyReturn === null ? "-" : (p.yearlyReturn * 100).toFixed(2) + "%"}`));
+  L.push(`Health: suggested family cover ${fmt(r.insurance.health.suggestedFamilyCover)}, gap ${fmt(r.insurance.health.gap)}`);
+  const re = r.retirement;
+  L.push("", "RETIREMENT", `Yearly spending at retirement ${fmt(re.expenseAtRetirement)} | Corpus needed ${fmt(re.corpus)} | On track to have ${fmt(re.projectedSavings)} | Gap ${fmt(re.gap)}`,
+    `Extra SIP needed ${fmt(re.extraMonthlySip)} a month (or ${fmt(re.extraYearlySaving)} a year) | Earliest you can retire on current savings: ${re.earliestRetirementAge ?? "not before 75"} | Your savings would last ${isFinite(re.moneyLastsYears) ? re.moneyLastsYears.toFixed(1) + " years" : "for life"}`);
+  L.push("", "GOALS");
+  r.goals.goals.forEach((g) => L.push(`${g.name}: future cost ${fmt(g.futureCost)} in ${g.years} yrs | SIP ${fmt(g.monthlySip)} a month in ${g.where} | ${g.fullyFunded ? "funded" : "NOT fully funded"}`));
+  L.push(`Total goal SIP ${fmt(r.goals.totalMonthlySip)} | Free for goals ${fmt(r.goals.monthlySurplus)} | ${r.goals.feasible ? "Feasible" : "Short by " + fmt(r.goals.shortfall)}`);
+  if (r.debt.cardCost.length) { L.push("", "CREDIT CARDS"); r.debt.cardCost.forEach((c) => L.push(`${c.name}: paying only the minimum takes ${c.months} months and Rs ${fmt(c.interest)} interest (${(c.yearlyRate * 100).toFixed(0)}% a year)`)); }
+  L.push("", "RISK PROFILE", `Capacity ${r.risk.capacity} | Appetite ${r.risk.appetite} | Tolerance ${r.risk.tolerance} => ${r.risk.profile}. Equity ${Math.round(r.risk.allocation.equity * 100)}%, debt ${Math.round(r.risk.allocation.debt * 100)}%, gold 10%. ${r.risk.note}`);
+  L.push("", r.disclaimer, `Assumptions last reviewed: ${r.assumptionsReviewed}`);
+  out.textContent = L.join("\n");
+}
+document.getElementById("run").onclick = run; document.getElementById("reset").onclick = load; load();
+</script>
+</body>
+</html>

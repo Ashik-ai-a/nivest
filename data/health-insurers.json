@@ -1,0 +1,188 @@
+{
+ "title": "Incurred claims ratio (health business), 2024-25",
+ "source": "IRDAI Annual Report 2024-25, Statement 10 (page 142)",
+ "url": "https://irdai.gov.in/annual-reports",
+ "checked": "2026-12-06",
+ "insurers": [
+  {
+   "insurer": "Acko General Insurance Ltd.",
+   "type": "Private general",
+   "icr2324": 56.91,
+   "icr2425": 57.82
+  },
+  {
+   "insurer": "Bajaj Allianz General Insurance Co. Ltd.",
+   "type": "Private general",
+   "icr2324": 84.96,
+   "icr2425": 87.31
+  },
+  {
+   "insurer": "Cholamandalam MS General Insurance Co. Ltd.",
+   "type": "Private general",
+   "icr2324": 66.67,
+   "icr2425": 73.04
+  },
+  {
+   "insurer": "Future Generali India Insurance Co. Ltd.",
+   "type": "Private general",
+   "icr2324": 84.62,
+   "icr2425": 95.29
+  },
+  {
+   "insurer": "Go Digit General Insurance Ltd.",
+   "type": "Private general",
+   "icr2324": 93.87,
+   "icr2425": 83.78
+  },
+  {
+   "insurer": "HDFC ERGO General Insurance Co. Ltd.",
+   "type": "Private general",
+   "icr2324": 80.98,
+   "icr2425": 84.85
+  },
+  {
+   "insurer": "ICICI Lombard General Insurance Co. Ltd.",
+   "type": "Private general",
+   "icr2324": 78.85,
+   "icr2425": 82.24
+  },
+  {
+   "insurer": "IFFCO Tokio General Insurance Co. Ltd.",
+   "type": "Private general",
+   "icr2324": 107.46,
+   "icr2425": 83.74
+  },
+  {
+   "insurer": "Kshema General Insurance Ltd.",
+   "type": "Private general",
+   "icr2324": 0.0,
+   "icr2425": 40.03
+  },
+  {
+   "insurer": "Liberty General Insurance Ltd.",
+   "type": "Private general",
+   "icr2324": 79.92,
+   "icr2425": 92.99
+  },
+  {
+   "insurer": "Magma General Insurance Ltd.",
+   "type": "Private general",
+   "icr2324": 87.46,
+   "icr2425": 85.54
+  },
+  {
+   "insurer": "Navi General Insurance Ltd.",
+   "type": "Private general",
+   "icr2324": 59.4,
+   "icr2425": 101.89
+  },
+  {
+   "insurer": "Raheja QBE General Insurance Co. Ltd.",
+   "type": "Private general",
+   "icr2324": 106.27,
+   "icr2425": 105.12
+  },
+  {
+   "insurer": "Reliance General Insurance Co. Ltd.",
+   "type": "Private general",
+   "icr2324": 89.42,
+   "icr2425": 87.34
+  },
+  {
+   "insurer": "Royal Sundaram General Insurance Co. Ltd.",
+   "type": "Private general",
+   "icr2324": 92.06,
+   "icr2425": 95.56
+  },
+  {
+   "insurer": "SBI General Insurance Co. Ltd.",
+   "type": "Private general",
+   "icr2324": 87.86,
+   "icr2425": 82.19
+  },
+  {
+   "insurer": "Shriram General Insurance Co. Ltd.",
+   "type": "Private general",
+   "icr2324": 47.47,
+   "icr2425": 74.55
+  },
+  {
+   "insurer": "Tata AIG General Insurance Co. Ltd.",
+   "type": "Private general",
+   "icr2324": 77.94,
+   "icr2425": 76.24
+  },
+  {
+   "insurer": "Universal Sompo General Insurance Co. Ltd.",
+   "type": "Private general",
+   "icr2324": 105.76,
+   "icr2425": 97.12
+  },
+  {
+   "insurer": "Zuno General Insurance Co. Ltd.",
+   "type": "Private general",
+   "icr2324": 88.45,
+   "icr2425": 90.12
+  },
+  {
+   "insurer": "Zurich Kotak General Insurance Co. (India) Ltd.",
+   "type": "Private general",
+   "icr2324": 59.06,
+   "icr2425": 70.69
+  },
+  {
+   "insurer": "National Insurance Co. Ltd.",
+   "type": "Public sector",
+   "icr2324": 90.83,
+   "icr2425": 96.05
+  },
+  {
+   "insurer": "The New India Assurance Co. Ltd.",
+   "type": "Public sector",
+   "icr2324": 105.87,
+   "icr2425": 100.98
+  },
+  {
+   "insurer": "The Oriental Insurance Co. Ltd.",
+   "type": "Public sector",
+   "icr2324": 101.96,
+   "icr2425": 102.58
+  },
+  {
+   "insurer": "United India Insurance Co. Ltd.",
+   "type": "Public sector",
+   "icr2324": 109.23,
+   "icr2425": 97.51
+  },
+  {
+   "insurer": "Aditya Birla Health Insurance Co. Ltd.",
+   "type": "Standalone health",
+   "icr2324": 68.31,
+   "icr2425": 71.5
+  },
+  {
+   "insurer": "Care Health Insurance Ltd.",
+   "type": "Standalone health",
+   "icr2324": 57.69,
+   "icr2425": 64.53
+  },
+  {
+   "insurer": "ManipalCigna Health Insurance Co. Ltd.",
+   "type": "Standalone health",
+   "icr2324": 63.78,
+   "icr2425": 74.81
+  },
+  {
+   "insurer": "Niva Bupa Health Insurance Co. Ltd",
+   "type": "Standalone health",
+   "icr2324": 59.02,
+   "icr2425": 61.22
+  },
+  {
+   "insurer": "Star Health and Allied Insurance Co. Ltd.",
+   "type": "Standalone health",
+   "icr2324": 66.47,
+   "icr2425": 70.3
+  }
+ ]
+}
