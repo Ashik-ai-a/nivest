@@ -1,12 +1,14 @@
 // Offline support: every file the app needs is stored on the phone after the first visit.
 // Nothing is sent anywhere; this only reads the app's own files. Bump VERSION when files change.
-const VERSION = "mc-v1";
+const VERSION = "nv-v3";
 const FILES = [
  "./",
  "index.html",
  "manifest.webmanifest",
  "ui/app.css",
  "ui/app.js",
+ "ui/journey.js",
+ "ui/fonts/Sora.woff2",
  "sample-profile.json",
  "src/assumptions.js",
  "src/debt.js",

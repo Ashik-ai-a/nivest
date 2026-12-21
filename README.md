@@ -1,4 +1,6 @@
-# MoneyCompass
+# Nivest
+
+*invest. grow. prosper.*  (formerly MoneyCompass; the Android package id stays `com.moneycompass.app` so updates install over the old app)
 
 A personal financial planner for anyone. A person types their own details once, and the app works out
 an emergency fund, life and health cover, a retirement corpus and the saving it needs, monthly SIPs for
@@ -17,7 +19,7 @@ No packages to install. Needs Node 18 or newer.
 
 ## Install on a phone
 
-MoneyCompass is an installable web app (PWA): `manifest.webmanifest`, icons in `icons/`, and `sw.js` which stores all 28 app files on the phone so it opens and works with no internet. It makes no outside requests (system fonts, no trackers, no server).
+Nivest is an installable web app (PWA): `manifest.webmanifest`, icons in `icons/`, and `sw.js` which stores all 28 app files on the phone so it opens and works with no internet. It makes no outside requests (system fonts, no trackers, no server).
 
 To install it on a real phone it must be served over **HTTPS** (for example GitHub Pages, Netlify or Cloudflare Pages; any static host works, there is no backend). Then:
 - **Android (Chrome):** open the link, tap **Install app** at the top, or menu > Install app.
@@ -80,3 +82,11 @@ Works for every stage: students, young singles, couples, families, single parent
 - Works offline and keeps data only on the phone, so no personal data leaves the device
 - Yearly check-up reminder and goal tracking
 - A printable one-page plan to take to a registered adviser
+
+## Security and accuracy checks
+
+- `test/audit.test.js`: 3,000 random people of every life stage; no NaN / Infinity / "undefined" anywhere, parts add up, every suggested SIP and corpus re-checked month by month. Life insurer data cross-checked: the 23 insurers add up exactly to IRDAI's industry total of 10,34,455 claims.
+- No permissions in the APK (not even internet); content is served only from inside the APK; WebView debugging, file access, geolocation and extra windows are switched off; `allowBackup` is off.
+- Content-Security-Policy: only the app's own files can load; no outside scripts, fonts or trackers. Everything the user types is escaped before display (tested with script injection).
+- Signing password lives only in `android/.keystore-pass` (not published, not in the APK). **Back up `android/moneycompass.keystore` and `android/.keystore-pass`**: without them future updates cannot install over the app.
+- Honest limit: code that runs on a phone can always be read by a determined person (every app, even banking apps). Nivest contains no secrets, keys or server addresses to steal, and user data never leaves the phone.

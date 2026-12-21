@@ -139,6 +139,8 @@ function fill(spec, value) {
 
 export function normalize(input) {
   const p = fill(FIELDS, input || {});
+  // Older users: if no plan-till age was given, plan at least 10 more years.
+  if (!(input?.person?.lifeExpectancy) && p.person.age >= p.person.lifeExpectancy - 5) p.person.lifeExpectancy = p.person.age + 10;
   const errors = [];
   if (!p.person.age) errors.push("Your age.");
   if (!p.income.monthlyTakeHome && p.person.lifeStage !== "retired" && p.person.lifeStage !== "studying or first job") errors.push("Your monthly take-home pay.");

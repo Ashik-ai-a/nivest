@@ -3,6 +3,10 @@ import { buildPlan, fmt } from "../src/plan.js";
 import { QUESTIONS } from "../src/risk.js";
 import { projectSavings } from "../src/retirement.js";
 import { lifeInsurerTable, healthInsurerTable, cardValues } from "../src/products.js";
+import { createAvatar, mountJourney, countTo, revealOnScroll, CHAPTERS } from "./journey.js";
+
+// Split a heading into words that rise in one after another.
+function kin(el) { if (!el) return; const t = el.textContent.trim(); el.innerHTML = t.split(/\s+/).map((w, i) => `<span class="w" style="--i:${i}">${esc(w)}</span>`).join(" "); }
 
 const KEY = "moneycompass.profile.v1";
 const $ = (s) => document.querySelector(s);
@@ -50,7 +54,7 @@ let obi = 0;
 function moneyInput(path, label) {
   const v = getAt(state, path);
   const w = document.createElement("label"); w.className = "big-input";
-  w.innerHTML = `${label ? `<span class="lab">${esc(label)}</span>` : ""}<span class="unit">Rs</span><input type="number" inputmode="numeric" min="0" step="any" value="${v ?? ""}" placeholder="0"><span class="say"></span>`;
+  w.innerHTML = `${label ? `<span class="lab">${esc(label)}</span>` : ""}<span class="unit">Rs</span><input type="number" inputmode="numeric" min="0" step="any" value="${esc(v ?? "")}" placeholder="0"><span class="say"></span>`;
   const i = w.querySelector("input"), say = w.querySelector(".say");
   if (label) w.querySelector(".unit").style.top = "48px";
   const upd = () => { const n = Number(i.value); say.textContent = i.value && n >= 1000 ? short(n) : ""; };
@@ -58,8 +62,12 @@ function moneyInput(path, label) {
   i.onkeydown = (e) => { if (e.key === "Enter") next(); };
   upd(); return w;
 }
+let obAvatar = null;
+function obAge() { const a = Number(state.person?.age); const ok = a >= 18 && a <= 100; if (obAvatar) obAvatar.setAge(ok ? a : 25); $("#obAge").textContent = ok ? `age ${a}` : "you"; }
 function renderStep() {
   const s = STEPS[obi], val = (x) => (typeof x === "function" ? x() : x);
+  if (!obAvatar) obAvatar = createAvatar($("#obWho"));
+  obAge();
   $("#obBar").style.width = `${(obi + 1) / STEPS.length * 100}%`;
   $("#obStep").textContent = `Question ${obi + 1} of ${STEPS.length}`;
   $("#obQ").textContent = val(s.q); $("#obHint").textContent = val(s.hint) || "";
@@ -79,8 +87,8 @@ function renderStep() {
     if (type === "money") body.append(moneyInput(path, label));
     else {
       const w = document.createElement("label"); w.className = "big-input noprefix";
-      w.innerHTML = `<input type="number" inputmode="numeric" min="18" max="100" value="${getAt(state, path) ?? ""}" placeholder="${label}">`;
-      const i = w.querySelector("input"); i.oninput = () => { setAt(state, path, i.value === "" ? undefined : Number(i.value)); save(); };
+      w.innerHTML = `<input type="number" inputmode="numeric" min="18" max="100" value="${esc(getAt(state, path) ?? "")}" placeholder="${esc(label)}">`;
+      const i = w.querySelector("input"); i.oninput = () => { setAt(state, path, i.value === "" ? undefined : Number(i.value)); save(); obAge(); };
       i.onkeydown = (e) => { if (e.key === "Enter") next(); };
       body.append(w);
     }
@@ -225,17 +233,16 @@ function sharpenCards() {
   if (!retired()) suggest.add("goals");
   return Object.entries(SHEETS).map(([k, S]) => {
     const done = k === "basics" || S.groups.some(filled);
-    return `<button class="sh ${done ? "done" : suggest.has(k) ? "suggested" : ""}" data-k="${k}" type="button"><i>${done ? "Added" : suggest.has(k) ? "Suggested" : "Optional"}</i><b>${esc(S.t)}</b><span>${esc(S.s)}</span></button>`;
+    return `<button class="sh rv ${done ? "done" : suggest.has(k) ? "suggested" : ""}" data-k="${k}" type="button"><i>${done ? "Added" : suggest.has(k) ? "Suggested" : "Optional"}</i><b>${esc(S.t)}</b><span>${esc(S.s)}</span></button>`;
   }).join("");
 }
 
 function hero(r, p) {
   const s = r.score;
-  $("#scoreArc").setAttribute("stroke-dasharray", `${s} 100`); $("#scoreNum").textContent = s;
+  $("#scoreArc").setAttribute("stroke-dasharray", `${s} 100`); countTo($("#scoreNum"), s, (v) => Math.round(v), 1200);
   const w = s >= 80 ? ["Strong", "var(--good)"] : s >= 60 ? ["Good, a few gaps", "var(--good)"] : s >= 40 ? ["Fair, needs work", "var(--warn)"] : ["Needs attention", "var(--bad)"];
   $("#scoreWord").textContent = w[0]; $("#scoreWord").style.fill = w[1];
-  $("#fNet").textContent = short(r.netWorth.netWorth);
-  $("#fSurplus").textContent = short(r.cashFlow.surplus);
+  countTo($("#fNet"), r.netWorth.netWorth, short); countTo($("#fSurplus"), r.cashFlow.surplus, short);
   $("#fSurplusNote").textContent = r.cashFlow.surplus < 0 ? (p.person.retired ? "taken from savings" : "spending more than comes in") : "after spending and EMIs";
   $("#fEmer").textContent = `${r.ratios.emergencyMonths.toFixed(1)} of 6 months`;
   $("#fEmerBar").style.width = `${Math.min(100, r.ratios.emergencyMonths / 6 * 100)}%`;
@@ -243,13 +250,14 @@ function hero(r, p) {
   for (let y = 0; y <= 10; y++) pts.push(r.netWorth.netWorth + projectSavings({ lumpSum: 0, monthlySip: Math.max(0, r.cashFlow.surplus) + p.current.monthlySipNow, annualReturn: p.rates.preRetirementReturn, years: y }));
   const mx = Math.max(...pts), mn = Math.min(...pts), sc = (v) => 16 - (mx === mn ? 8 : (v - mn) / (mx - mn) * 14);
   $("#sparkNet").setAttribute("d", pts.map((v, i) => `${i ? "L" : "M"}${i * 8},${sc(v).toFixed(1)}`).join(""));
-  $("#headline").textContent = p.person.name ? `${p.person.name}, here is where you stand.` : "Here is where you stand.";
+  const hl = p.person.name ? `${p.person.name}, here is where you stand.` : "Here is where you stand.";
+  if ($("#headline").dataset.t !== hl) { $("#headline").dataset.t = hl; $("#headline").textContent = hl; kin($("#headline")); }
   $("#subline").textContent = s >= 60 ? "You are doing well. A few steps will make your money safer." : "A few simple steps, in the right order, will make a big difference.";
   const a = r.actions[0];
   $("#next").innerHTML = a ? `<span>Do this first</span><b>${esc(a.title)}</b><p>${esc(a.detail)}</p>` : "";
 }
 
-const card = (cls, title, html) => `<article class="card ${cls}"><h3>${esc(title)}</h3>${html}</article>`;
+const card = (cls, title, html) => `<article class="card rv ${cls}"><h3>${esc(title)}</h3>${html}</article>`;
 const stat = (label, value, cls = "") => `<div><span>${esc(label)}</span><b class="${cls}">${value}</b></div>`;
 
 function retirementChart(r, p) {
@@ -257,7 +265,7 @@ function retirementChart(r, p) {
   const pts = []; let bal = 0;
   for (let a = age0; a <= le; a++) {
     if (a <= ra) bal = projectSavings({ lumpSum: p.assets.ppfEpfNps + p.assets.earmarkedForRetirement, monthlySip: p.current.monthlySipNow, stepUp: p.current.sipStepUp, annualReturn: p.rates.preRetirementReturn, years: a - age0 });
-    else { const spend = r.retirement.expenseAtRetirement * (1 + p.rates.inflation) ** (a - ra - 1); bal = Math.max(0, (bal - spend) * (1 + p.rates.postRetirementReturn)); }
+    else { const spend = r.retirement.expenseAtRetirement * (1 + p.rates.inflation) ** (a - ra - 1), g = 1 + p.rates.postRetirementReturn; bal = Math.max(0, p.expenses.expensesAtBeginning ? (bal - spend) * g : bal * g - spend); }
     pts.push([a, bal]);
   }
   const maxY = Math.max(r.retirement.corpus, ...pts.map((x) => x[1])) * 1.08 || 1;
@@ -268,9 +276,9 @@ function retirementChart(r, p) {
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Your savings path against what you need">
     <defs><linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8db4ff" stop-opacity=".28"/><stop offset="1" stop-color="#8db4ff" stop-opacity="0"/></linearGradient></defs>
     <g class="grid">${grid}</g>${xs}
-    <path class="haveFill" d="${line}L${X(le)},${Y(0)}L${X(age0)},${Y(0)}Z"/><path class="have" d="${line}"/>
-    ${pts.filter(([a]) => (a - age0) % 5 === 0 || a === ra).map(([a, v]) => `<circle class="pt" cx="${X(a).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="3.5"><title>Age ${a}: ${short(v)}</title></circle>`).join("")}
-    <line class="need" x1="${X(ra)}" x2="${X(ra)}" y1="${Y(0)}" y2="${Y(r.retirement.corpus)}"/><circle class="needDot" cx="${X(ra)}" cy="${Y(r.retirement.corpus)}" r="5"/></svg>
+    <path class="haveFill" d="${line}L${X(le)},${Y(0)}L${X(age0)},${Y(0)}Z"/><path class="have" pathLength="1" d="${line}"/>
+    ${pts.filter(([a]) => (a - age0) % 5 === 0 || a === ra).map(([a, v], i) => `<circle class="pt" style="--i:${i}" cx="${X(a).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="3.5"><title>Age ${a}: ${short(v)}</title></circle>`).join("")}
+    <line class="need" pathLength="1" x1="${X(ra)}" x2="${X(ra)}" y1="${Y(0)}" y2="${Y(r.retirement.corpus)}"/><circle class="needDot" cx="${X(ra)}" cy="${Y(r.retirement.corpus)}" r="5"/></svg>
     <div class="legend"><span style="--c:var(--accent)">Your savings if nothing changes</span><span style="--c:var(--warn)">What you need at ${ra}</span></div>`;
 }
 function donut(parts) {
@@ -300,7 +308,7 @@ function renderPlan() {
   }
   const p = normalize(state).profile;
   hero(r, p);
-  $("#actions").innerHTML = r.actions.map((a) => `<li><div><span class="tag">${esc(a.tag || STEP[a.step])}</span><h4>${esc(a.title)}</h4><p>${esc(a.detail)}</p></div><div class="amt">${a.amount ? short(a.amount) : ""}</div></li>`).join("");
+  $("#actions").innerHTML = r.actions.map((a) => `<li class="rv"><div><span class="tag">${esc(a.tag || STEP[a.step])}</span><h4>${esc(a.title)}</h4><p>${esc(a.detail)}</p></div><div class="amt">${a.amount ? short(a.amount) : ""}</div></li>`).join("");
   $("#sharpen").innerHTML = sharpenCards();
   $("#sharpen").querySelectorAll(".sh").forEach((b) => (b.onclick = () => openSheet(b.dataset.k)));
 
@@ -311,6 +319,8 @@ function renderPlan() {
      <div class="legend"><span style="--c:#8db4ff">Needs and EMIs ${short(bg.needs)}</span><span style="--c:#c8a6ff">Wants ${short(bg.wants)}</span><span style="--c:#7fd3ab">Saved ${short(Math.max(0, bg.savings))}</span></div>
      <div class="stats">${stat("You save", cf.monthlyIncome ? pct(Math.max(0, ra.savingsRatio)) + " of income" : "-", ra.savingsRatio >= 0.2 ? "ok" : "warn")}${stat("Safety money lasts", ra.emergencyMonths.toFixed(1) + " months", ra.emergencyMonths >= 6 ? "ok" : "warn")}${stat("EMIs take", cf.monthlyIncome ? pct(ra.debtServiceRatio) + " of income" : "-", ra.debtServiceRatio <= 0.4 ? "ok" : "bad")}${stat("You own, minus loans", short(ra.netWorth))}</div>
      <p class="sub" style="margin-top:12px">A good habit: about half on needs, up to a third on wants, at least a fifth saved.</p>`));
+
+  C.push(card("wide", "How your money grows", `<div id="grow"></div>`));
 
   const dependents = p.children.length + (p.spouse.present && !p.spouse.working ? 1 : 0) + p.parentsDependent;
   C.push(card("", "Life cover",
@@ -325,10 +335,12 @@ function renderPlan() {
     C.push(card("wide", `Retirement at ${p.person.retirementAge}`, `${retirementChart(r, p)}<div class="stats">${stat("You will need", short(re.corpus))}${stat("On track to have", short(re.projectedSavings))}${stat("Save extra each month", re.gap > 0 ? short(re.extraMonthlySip) : "Nothing", re.gap > 0 ? "warn" : "ok")}${stat("You could retire at", re.earliestRetirementAge ? re.earliestRetirementAge : "after 75")}</div>`));
   }
 
+  C.push(card("wide", "Fast-forward your life", `<div class="ff"><div class="ffwho" id="ffWho"></div><div><div class="ffstage" id="ffStage"></div><div class="ffage" id="ffAge"></div><p class="ffline" id="ffLine"></p><input type="range" id="ffRange" min="${p.person.age}" max="${p.person.lifeExpectancy}" value="${p.person.age}" aria-label="Age"><div class="stats">${stat("Savings at this age", '<span id="ffMoney">-</span>')}${stat("Saving each month now", short(Math.max(0, cf.surplus) + p.current.monthlySipNow))}</div><p class="sub" style="margin-top:10px">Drag to see yourself, and your savings, at any age, if you keep saving what is left each month.</p></div></div>`));
+
   C.push(card("wide", "Your goals", g.goals.length ? `<div class="tablewrap"><table><tr><th>Goal</th><th class="n">In</th><th class="n">Will cost</th><th class="n">Save each month</th><th>Where to keep it</th><th>Status</th></tr>
       ${g.goals.map((x) => `<tr><td>${esc(x.name || "Goal")}</td><td class="n">${x.years} yrs</td><td class="n">${short(x.futureCost)}</td><td class="n">${short(x.monthlySip)}</td><td>${esc(x.where)}</td><td class="${x.fullyFunded ? "ok" : "warn"}">${x.fullyFunded ? "On track" : x.funded > 0 ? "Partly" : "Not yet"}</td></tr>`).join("")}</table></div>
       ${g.spareCashUsed > 0 ? `<p class="sub">Or put ${short(g.spareCashUsed)} from your spare savings in today, and save only ${short(g.totalAfterLumpSum)} a month.</p>` : ""}
-      <p class="sub">${g.feasible ? "All your goals fit your budget." : `You need ${short(g.shortfall)} more a month. Push the least important goals later, or make them smaller.`}</p>`
+      <p class="sub">${g.feasible ? "All your goals fit your budget." : `After your retirement saving, ${short(g.monthlySurplus)} a month is left for goals, so you need ${short(g.shortfall)} more a month. ${g.spareCashUsed > 0 && g.totalAfterLumpSum <= g.monthlySurplus + 0.5 ? "Using your spare savings as above closes this gap." : "Push the least important goals later, or make them smaller."}`}</p>`
     : `<p class="sub">Add a goal, big or small, and we will tell you how much to save each month and where to keep the money.</p><p><button class="btn ghost small" data-open="goals" type="button">+ Add a goal</button></p>`));
 
   const loans = r.debt.loans;
@@ -350,8 +362,11 @@ function renderPlan() {
       <ul class="notes">${e.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></div>`).join("")));
 
   $("#cards").innerHTML = C.join("");
+  mountFastForward(r, p);
+  mountGrowth(r, p);
   renderProducts(dependents);
   for (const root of [$("#cards"), $("#products")]) { labelTables(root); root.querySelectorAll("[data-open]").forEach((b) => (b.onclick = () => openSheet(b.dataset.open))); }
+  revealOnScroll(document);
   $("#disclaimer").textContent = "General guidance based on what you typed. Not advice to buy any product. For big decisions, talk to a SEBI-registered investment adviser or an IRDAI-licensed adviser.";
 }
 
@@ -360,7 +375,7 @@ function renderProducts(dependents) {
   const lifeRow = (x, i) => `<div><em>${i}</em><span><b>${esc(x.insurer)}</b><small>${fmt(x.claims)} claims</small></span><strong>${x.paidPctNo.toFixed(1)}%<small>${x.paidPctAmt.toFixed(1)}% of amount</small></strong></div>`;
   if (DATA["life-insurers"]) {
     const t = lifeInsurerTable(DATA["life-insurers"]);
-    P.push(card("", "Life insurers: claims paid", `<p class="sub">Out of every 100 death claims in 2024-25, how many each insurer paid. Insurers with fewer than 1,000 claims are left out.</p>
+    P.push(card("", "Life insurers: claims paid", `<p class="sub">Out of every 100 death claims in 2024-25, how many each insurer paid. Ranked by claims paid by number and by amount together. Insurers with fewer than 1,000 claims are left out.</p>
       <div class="rank">${t.rows.slice(0, 8).map((x, i) => lifeRow(x, i + 1)).join("")}</div>
       <details><summary class="link" style="margin-top:10px">See all ${t.rows.length}</summary><div class="rank">${t.rows.slice(8).map((x, i) => lifeRow(x, i + 9)).join("")}</div></details>
       <p class="sub">Also compare the premium for your age, and always tell the insurer the truth about your health and habits.${dependents ? "" : " You may not need life cover yet."}</p>
@@ -369,11 +384,11 @@ function renderProducts(dependents) {
   if (DATA["health-insurers"]) {
     const t = healthInsurerTable(DATA["health-insurers"]), ok = t.rows.filter((x) => x.band === "Balanced");
     const nm = (s) => s.replace(/\s+(General|Health|and Allied|Insurance|Co\.|Company|Ltd\.?|Limited|\(India\)).*$/i, "");
-    P.push(card("", "Health insurers: claims ratio", `<p class="sub">Of every Rs 100 of premium, how much went back as claims in 2024-25. Around 60 to 90 is balanced; very low can mean strict claims, over 100 means losses and likely price rises.</p>
+    P.push(card("", "Health insurers: claims ratio", `<p class="sub">Of every Rs 100 of premium, how much went back as claims in 2024-25. Around 60 to 90 is balanced; very low can mean strict claims, over 100 means losses and likely price rises. Shown: balanced insurers, closest to 75 first.</p>
       <div class="rank">${ok.slice(0, 8).map((x, i) => `<div><em>${i + 1}</em><span><b>${esc(nm(x.insurer))}</b><small>${esc(x.type)}</small></span><strong>${x.icr2425.toFixed(0)}</strong></div>`).join("")}</div>
       <details><summary class="link" style="margin-top:10px">See all ${t.rows.length}</summary><div class="rank">${t.rows.map((x) => `<div><em></em><span><b>${esc(x.insurer)}</b><small>${esc(x.band)}</small></span><strong>${x.icr2425.toFixed(1)}</strong></div>`).join("")}</div></details>
       <p class="sub">Also check hospitals near you in their network, room-rent limits and waiting periods.</p>
-      <p class="src">Source: IRDAI Annual Report 2024-25, Statement 10. Checked ${t.checked}.</p>`));
+      <p class="src">Source: <a href="${t.url}" target="_blank" rel="noopener">IRDAI Annual Report 2024-25, Statement 10</a>. Checked ${t.checked}.</p>`));
   }
   if (DATA["credit-cards"]) {
     const spend = state.cardSpend || {}, has = Object.entries(spend).some(([k, v]) => k !== "amazonPrime" && Number(v) > 0);
@@ -395,7 +410,7 @@ function renderProducts(dependents) {
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1"))
   navigator.serviceWorker.register("sw.js").catch(() => {});
 let deferred = null;
-const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone || /; wv\)/.test(navigator.userAgent);
 addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; if (!standalone) $("#install").hidden = false; });
 $("#install").onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $("#install").hidden = true; };
 addEventListener("appinstalled", () => { $("#install").hidden = true; });
@@ -404,10 +419,93 @@ if (standalone) $("#installHow").textContent = "You are using the installed app.
 else if (ios) $("#installHow").textContent = "On iPhone: tap the Share button in Safari, then 'Add to Home Screen'. It then works without internet.";
 else $("#installHow").textContent = "Tap 'Install app' at the top (or your browser menu, then 'Install app' / 'Add to Home screen'). It then works without internet.";
 
+// Savings at each age if the person keeps saving what is left each month (then spends it down after retiring).
+function savingsPath(r, p) {
+  const out = {}; let bal = r.netWorth.financial; const m = p.rates.preRetirementReturn / 12;
+  let sip = Math.max(0, r.cashFlow.surplus) + p.current.monthlySipNow;
+  for (let a = p.person.age; a <= p.person.lifeExpectancy; a++) {
+    out[a] = bal;
+    if (a < p.person.retirementAge) { for (let k = 0; k < 12; k++) bal = bal * (1 + m) + sip; sip *= 1 + (p.current.sipStepUp || 0); }
+    else { const spend = Math.max(0, r.cashFlow.monthlySpend - (p.person.retired ? r.cashFlow.monthlyIncome : 0)) * 12 * (1 + p.rates.inflation) ** (a - p.person.age); bal = Math.max(0, (bal - spend) * (1 + p.rates.postRetirementReturn)); }
+  }
+  return out;
+}
+// "How your money grows": a simple what-if. Monthly saving, years, and a return; bars show what you put in vs what it earned.
+const RATES = [["Safe", 0.07, "FDs, PPF, debt funds"], ["Balanced", 0.09, "a mix of equity and debt funds"], ["Growth", 0.11, "equity mutual funds"]];
+const growState = {};
+function mountGrowth(r, p) {
+  const host = $("#grow"); if (!host) return;
+  if (growState.amt == null) {
+    growState.amt = Math.min(200000, Math.max(1000, Math.round((r.cashFlow.surplus > 0 ? r.cashFlow.surplus : 5000) / 500) * 500));
+    growState.yrs = p.person.retired ? 10 : Math.min(30, Math.max(5, p.person.retirementAge - p.person.age));
+    growState.rate = r.risk.allocation.equity >= 0.6 ? 0.11 : r.risk.allocation.equity >= 0.4 ? 0.09 : 0.07;
+  }
+  host.innerHTML = `<div class="gw-controls">
+      <label><span>Save each month</span><b id="gwAmtL"></b><input type="range" id="gwAmt" min="500" max="200000" step="500" value="${growState.amt}"></label>
+      <label><span>For</span><b id="gwYrsL"></b><input type="range" id="gwYrs" min="1" max="40" value="${growState.yrs}"></label>
+      <div class="gw-chips">${RATES.map(([n, v, w]) => `<button type="button" class="chip${v === growState.rate ? " on" : ""}" data-r="${v}">${n} ${Math.round(v * 100)}%<small>${w}</small></button>`).join("")}</div>
+    </div>
+    <svg class="chart gw" viewBox="0 0 640 230" id="gwSvg" role="img" aria-label="Yearly growth of your savings"></svg>
+    <div class="legend"><span style="--c:#8db4ff">What you put in</span><span style="--c:#7fd3ab">What it earned</span></div>
+    <div class="stats"><div><span>You put in</span><b id="gwIn"></b></div><div><span>It can grow to</span><b id="gwOut" class="ok"></b></div><div><span>Earned on top</span><b id="gwGain"></b></div></div>
+    <p class="sub" id="gwNote" style="margin-top:12px"></p>`;
+  const draw = (animate) => {
+    const { amt, yrs, rate } = growState, m = rate / 12, rows = [];
+    let bal = 0;
+    for (let y = 1; y <= yrs; y++) { for (let k = 0; k < 12; k++) bal = bal * (1 + m) + amt; rows.push([y, amt * 12 * y, bal]); }
+    const W = 640, H = 230, padL = 46, padB = 24, top = 12, max = rows[rows.length - 1][2] * 1.05;
+    const bw = (W - padL - 8) / yrs, Y = (v) => H - padB - v / max * (H - padB - top);
+    const grid = [0, .5, 1].map((f) => `<line x1="${padL}" x2="${W - 4}" y1="${Y(max * f)}" y2="${Y(max * f)}"/><text x="0" y="${Y(max * f) + 3}">${short(max * f).replace("Rs ", "")}</text>`).join("");
+    const step = yrs > 20 ? 5 : yrs > 10 ? 2 : 1;
+    const bars = rows.map(([y, inv, val], i) => { const x = padL + (y - 1) * bw + bw * 0.15, w = bw * 0.7;
+      return `<g class="gb" style="--i:${i}"><rect class="inv" x="${x.toFixed(1)}" y="${Y(inv).toFixed(1)}" width="${w.toFixed(1)}" height="${(Y(0) - Y(inv)).toFixed(1)}" rx="2"/><rect class="gain" x="${x.toFixed(1)}" y="${Y(val).toFixed(1)}" width="${w.toFixed(1)}" height="${(Y(inv) - Y(val)).toFixed(1)}" rx="2"/><title>Year ${y}: put in ${short(inv)}, worth ${short(val)}</title></g>${y % step === 0 || y === 1 ? `<text x="${(x + w / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle">${y}y</text>` : ""}`; }).join("");
+    const svg = $("#gwSvg"); svg.classList.toggle("anim", animate); svg.innerHTML = `<g class="grid">${grid}</g>${bars}`;
+    const [, inv, val] = rows[rows.length - 1];
+    $("#gwAmtL").textContent = short(amt) + " a month"; $("#gwYrsL").textContent = yrs + (yrs === 1 ? " year" : " years");
+    countTo($("#gwIn"), inv, short, animate ? 900 : 200); countTo($("#gwOut"), val, short, animate ? 900 : 200); countTo($("#gwGain"), val - inv, short, animate ? 900 : 200);
+    const earn = (i) => rows[i][2] - (i ? rows[i - 1][2] : 0) - amt * 12, last = earn(rows.length - 1), first = earn(0);
+    $("#gwNote").textContent = `At ${Math.round(rate * 100)}% a year, money roughly doubles every ${(72 / (rate * 100)).toFixed(1)} years. ${yrs > 1 ? `In year ${yrs} alone it earns ${short(last)}, against ${short(first)} in year 1: that is compounding. ` : ""}These are examples; real returns go up and down.`;
+  };
+  let raf = 0;
+  const live = (animate) => { if (raf) cancelAnimationFrame(raf); raf = requestAnimationFrame(() => draw(animate)); };
+  $("#gwAmt").oninput = (e) => { growState.amt = Number(e.target.value); live(false); };
+  $("#gwYrs").oninput = (e) => { growState.yrs = Number(e.target.value); live(false); };
+  $("#gwAmt").onchange = $("#gwYrs").onchange = () => live(true);
+  host.querySelectorAll(".gw-chips .chip").forEach((b) => (b.onclick = () => { growState.rate = Number(b.dataset.r); host.querySelectorAll(".gw-chips .chip").forEach((c) => c.classList.toggle("on", c === b)); live(true); }));
+  draw(true);
+}
+let ff = null;
+function mountFastForward(r, p) {
+  const host = $("#ffWho"); if (!host) return;
+  ff = createAvatar(host);
+  const path = savingsPath(r, p), range = $("#ffRange");
+  const show = () => {
+    const a = Number(range.value); ff.setAge(a);
+    $("#ffAge").textContent = a;
+    const ch = a >= p.person.retirementAge ? { title: "Retired", line: "Your savings now pay your bills, rising with prices." } : CHAPTERS.reduce((x, c) => (a >= c.age && c.age < 60 ? c : x), CHAPTERS[0]);
+    $("#ffStage").textContent = ch.title; $("#ffLine").textContent = ch.line;
+    countTo($("#ffMoney"), path[a] ?? 0, short, 350);
+  };
+  range.oninput = show; show();
+}
+// Soft light that follows the pointer on cards.
+document.addEventListener("pointermove", (e) => { const c = e.target.closest?.(".card"); if (!c) return; const b = c.getBoundingClientRect(); c.style.setProperty("--mx", `${e.clientX - b.left}px`); c.style.setProperty("--my", `${e.clientY - b.top}px`); }, { passive: true });
+
+// ---------- welcome: character + scroll story ----------
+const heroAv = createAvatar($("#heroWho"));
+heroAv.setAge(25);
+const demoSavings = (age) => { let bal = 0, sip = 5000; for (let a = 22; a < Math.min(age, 60); a++) { for (let k = 0; k < 12; k++) bal = bal * (1 + 0.11 / 12) + sip; sip *= 1.10; }
+  for (let a = 60; a < age; a++) bal = Math.max(0, (bal - 1800000 * 1.06 ** (a - 60)) * 1.07); return bal; };
+mountJourney($("#journey"), { money: demoSavings, format: short });
+document.querySelectorAll("[data-kin]").forEach(kin);
+document.querySelectorAll(".trust div").forEach((d) => d.classList.add("rv"));
+revealOnScroll(document);
+
 // ---------- start ----------
 const ticks = $(".dial .ticks");
 for (let i = 0; i < 60; i++) { const a = i / 60 * 2 * Math.PI, r1 = 140, r2 = i % 5 ? 146 : 152; ticks.insertAdjacentHTML("beforeend", `<line x1="${160 + r1 * Math.sin(a)}" y1="${160 - r1 * Math.cos(a)}" x2="${160 + r2 * Math.sin(a)}" y2="${160 - r2 * Math.cos(a)}"/>`); }
 $("#start").onclick = () => { obi = 0; show("onboard"); renderStep(); };
+$("#start2").onclick = () => $("#start").onclick();
 $("#sample").onclick = async () => { state = await (await fetch("sample-profile.json")).json(); state._onboarded = true; save(); show("plan"); renderPlan(); };
 $("#home").onclick = (e) => { e.preventDefault(); show(onboarded() ? "plan" : "welcome"); if (onboarded()) renderPlan(); };
 $("#restart").onclick = () => { obi = 0; show("onboard"); renderStep(); };

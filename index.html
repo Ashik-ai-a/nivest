@@ -4,20 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#06080c">
-<meta name="description" content="MoneyCompass: answer a few questions and get a simple money plan. Your data stays on your phone.">
-<title>MoneyCompass</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Nivest: answer a few questions and get a simple money plan. Your data stays on your phone.">
+<title>Nivest: invest. grow. prosper.</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="MoneyCompass">
+<meta name="apple-mobile-web-app-title" content="Nivest">
 <link rel="stylesheet" href="ui/app.css">
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="#" id="home"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M15.8 8.2 13.4 13.4 8.2 15.8 10.6 10.6Z"/></svg>MoneyCompass</a>
+  <a class="brand" href="#" id="home"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc4ff"/><stop offset="1" stop-color="#7fd3ab"/></linearGradient></defs><path d="M5 20V5l12.5 15V8" fill="none" stroke="url(#ng)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.5 3.2 21 8.4h-7z" fill="url(#ng)"/></svg><span class="wordmark">nivest</span></a>
   <button class="btn small install" id="install" type="button" hidden>Install app</button>
   <span class="lock" title="Nothing you type leaves this device"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Stays on your phone</span></span>
 </header>
@@ -25,10 +27,37 @@
 <!-- 1. Welcome -->
 <section id="welcome" class="screen" hidden>
   <div class="welcome">
-    <p class="eyebrow">For every age, every stage</p>
-    <h1>Know where your<br>money is going.</h1>
-    <p class="lede">Answer six quick questions. Get a clear plan for savings, insurance, debt, goals and retirement, in simple words.</p>
-    <div class="hero-actions"><button class="btn primary big" id="start" type="button">Start, it takes 2 minutes</button><button class="btn ghost" id="sample" type="button">See an example</button></div>
+    <div class="welcome-top">
+      <div>
+        <p class="eyebrow tagline">invest. grow. prosper.</p>
+        <h1 class="kin" data-kin>Know where your money is going.</h1>
+        <p class="lede">Answer six quick questions. Get a clear plan for savings, insurance, debt, goals and retirement, in simple words.</p>
+        <div class="hero-actions"><button class="btn primary big" id="start" type="button">Start, it takes 2 minutes</button><button class="btn ghost" id="sample" type="button">See an example</button></div>
+        <p class="scrollhint"><i></i>Scroll to live a whole life in 30 seconds</p>
+      </div>
+      <div class="hero-who" id="heroWho"><div class="glow"></div><span class="tag t1">Age 25 &middot; first SIP</span><span class="tag t2">Safety money &#10003;</span><span class="tag t3">Term cover &#10003;</span></div>
+    </div>
+  </div>
+  <section class="journey" id="journey">
+    <div class="jr-sticky">
+      <div class="jr-stage">
+        <div class="jr-bar"><i></i></div>
+        <div class="jr-head">
+          <div class="jr-agebox"><span class="jr-age">22</span><small>years old</small></div>
+          <div class="jr-copy"><div class="jr-title"></div><div class="jr-line"></div></div>
+        </div>
+        <div class="jr-money"><small>Saved by now</small><span class="jr-sum">Rs 0</span><div class="jr-coins"></div></div>
+        <div class="jr-ground"></div>
+        <ul class="jr-track"></ul>
+        <div class="jr-who"></div>
+        <p class="jr-note">Example only: a Rs 5,000 monthly SIP from 22, raised 10% a year, earning 11%; from 60, Rs 18 lakh a year spent (rising 6%), the rest earning 7%.</p>
+      </div>
+    </div>
+  </section>
+  <div class="welcome">
+    <h2 class="kin" data-kin style="margin-bottom:8px">Your life, planned in the right order.</h2>
+    <p class="lede">Every stage has one money move that matters most. Nivest tells you yours.</p>
+    <div class="hero-actions"><button class="btn primary big" id="start2" type="button">Start my plan</button></div>
     <div class="trust">
       <div><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Private by design</b><span>Your answers are saved only on this phone. Nothing is sent to us or anyone else. No sign-up.</span></div>
       <div><svg viewBox="0 0 24 24"><path d="M4 19h16M6 16V9m4 7V5m4 11v-6m4 6V7"/></svg><b>Built on real planning methods</b><span>The same steps financial planners use, checked against worked examples.</span></div>
@@ -40,6 +69,7 @@
 
 <!-- 2. First questions, one at a time -->
 <section id="onboard" class="screen" hidden>
+  <div class="ob-wrap">
   <div class="ob">
     <div class="ob-progress"><i id="obBar"></i></div>
     <p class="eyebrow" id="obStep"></p>
@@ -49,6 +79,8 @@
     <div class="ob-nav"><button class="btn ghost" id="obBack" type="button">Back</button><button class="btn primary" id="obNext" type="button">Next</button></div>
     <p class="privacy-line"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Saved only on this phone.</p>
   </div>
+  <div class="ob-who" id="obWho"><div class="glow"></div><span class="agechip" id="obAge">you</span></div>
+  </div>
 </section>
 
 <!-- 3. The plan -->
@@ -56,7 +88,7 @@
   <section class="hero">
     <div class="hero-copy">
       <p class="eyebrow" id="hello">Your money plan</p>
-      <h1 id="headline">Here is where you stand.</h1>
+      <h1 id="headline" class="kin">Here is where you stand.</h1>
       <p class="lede" id="subline"></p>
       <div class="next" id="next"></div>
     </div>
@@ -97,7 +129,7 @@
   </section>
 
   <footer class="foot">
-    <div class="foot-lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>Your data stays on this phone.</b> MoneyCompass has no account and no server. What you type is saved only in this browser on this device, and you can delete it any time.</div></div>
+    <div class="foot-lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>Your data stays on this phone.</b> Nivest has no account and no server. What you type is saved only in this browser on this device, and you can delete it any time.</div></div>
     <p id="disclaimer" class="muted"></p>
     <p class="muted"><button class="link" id="restart" type="button">Start again</button> &middot; <button class="link" id="wipe" type="button">Delete my data from this phone</button></p>
   </footer>

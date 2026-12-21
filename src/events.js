@@ -15,7 +15,7 @@ function useOfMoney(amount, plan) {
   take("Top up the emergency fund", plan.emergency.need - plan.emergency.have, "Keep it in a savings account or liquid fund.");
   take("Clear credit card dues", plan.debt.cardCost.length ? plan.netWorth.totalDebt - plan.debt.loans.reduce((s, l) => s + l.outstanding, 0) : 0, "Card interest is the costliest debt.");
   for (const l of plan.debt.loans) if (l.annualRate > 0.10) take(`Prepay the ${l.type} loan`, l.outstanding, `At ${(l.annualRate * 100).toFixed(1)}% it costs more than safe investments earn.`);
-  take("Put towards the retirement gap", plan.retirement.gap / (1 + 0.11) ** plan.retirement.yearsToRetire, "Today's value of the corpus still missing; invest as per your risk profile.");
+  take(plan.retirement.retired ? "Add to your retirement savings" : "Put towards the retirement gap", (plan.retirement.gap || 0) / (1 + 0.11) ** (plan.retirement.yearsToRetire || 0), "Today's value of the corpus still missing; invest as per your risk profile.");
   for (const g of plan.goals.goals) if (!g.fullyFunded) take(`Keep for goal: ${g.name}`, g.futureCost / (1 + g.returnUsed) ** g.years, `Park it in ${g.where.toLowerCase()}.`);
   if (left > 0) steps.push({ label: "Invest the rest", amount: left, note: "As per your risk profile, through SIP / STP over 6-12 months instead of all at once." });
   return steps;

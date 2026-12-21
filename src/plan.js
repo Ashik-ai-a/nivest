@@ -33,8 +33,8 @@ export function buildPlan(input, assumptions = A) {
   const emergencyNeed = (p.expenses.monthlyEssential + monthlyEmi) * assumptions.emergencyFundMonths.value;
   const emergencyMonths = liquid / Math.max(1, p.expenses.monthlyEssential + monthlyEmi);
   const ratios = {
-    savingsRatio: (monthlyIncome - monthlySpend - monthlyEmi) / monthlyIncome,
-    debtServiceRatio: monthlyEmi / monthlyIncome,
+    savingsRatio: monthlyIncome > 0 ? (monthlyIncome - monthlySpend - monthlyEmi) / monthlyIncome : 0,
+    debtServiceRatio: monthlyIncome > 0 ? monthlyEmi / monthlyIncome : (monthlyEmi > 0 ? 1 : 0),
     emergencyMonths,
     netWorth: totalAssets - totalDebt,
     solvencyRatio: totalAssets ? (totalAssets - totalDebt) / totalAssets : 0,
@@ -92,7 +92,7 @@ export function buildPlan(input, assumptions = A) {
   if (retired) {
     if (retirement.gap > 0) add(4, "Make your savings last longer", `At today's spending your savings last about ${Math.floor(retirement.moneyLastsYears)} years, not till ${p.person.lifeExpectancy}. Spend about Rs ${fmt(retirement.safeMonthly)} a month from savings, keep 2-3 years of spending in safe deposits and the rest in a balanced mix.`, 0);
     else add(4, "Your savings can last your lifetime", `You can take about Rs ${fmt(retirement.safeMonthly)} a month from savings, rising with prices, till age ${p.person.lifeExpectancy}.`, 0);
-  } else if (retirement.gap > 0) add(4, "Save more for retirement", `You will need about Rs ${fmt(retirement.corpus)} by age ${p.person.retirementAge}. Start a monthly SIP of Rs ${fmt(retirement.extraMonthlySip)} more (or Rs ${fmt(retirement.extraFirstYearIfStepUp10 / 12)} now, raised 10% every year).`, retirement.extraMonthlySip);
+  } else if (retirement.gap > 0) add(4, "Save more for retirement", `You will need about Rs ${fmt(retirement.corpus)} by age ${p.person.retirementAge}. Start a monthly SIP of Rs ${fmt(retirement.extraMonthlySip)} more (or Rs ${fmt(retirement.extraMonthlySipStepUp10)} now, raised 10% every year).`, retirement.extraMonthlySip);
   if (!retired && dependents === 0 && p.person.age < 35) add(3, "Life insurance can wait", "No one depends on your income yet. Buy a term plan when you marry, have children or take a home loan; it is cheaper the younger you are.", 0);
   if (goals.goals.length) add(5, goals.feasible ? "Fund your goals" : "Goals need more money than you have", goals.feasible ? `Total goal SIP Rs ${fmt(goals.totalMonthlySip)} a month fits your surplus.` : `Goal SIPs need Rs ${fmt(goals.totalMonthlySip)} but Rs ${fmt(forGoals)} is free. Delay or reduce the low-priority goals.`, goals.totalMonthlySip);
   add(6, "Invest in the right mix", `For you: about ${Math.round(risk.allocation.equity * 100)}% in equity mutual funds, ${Math.round(risk.allocation.debt * 100)}% in safer options (PPF, FDs, debt funds) and 10% in gold. Check the mix once a year.`, 0);
@@ -150,7 +150,7 @@ function retiredView(p, financial, monthlySpend, monthlyIncome, R) {
   const corpus = netYearly ? pvAnnuity(netYearly, real, years, true) : 0;
   const lasts = netYearly ? yearsMoneyLasts({ corpus: financial, yearlyExpense: netYearly, postReturn: R.postRetirementReturn, inflation: R.inflation }) : Infinity;
   const safeMonthly = years > 0 ? financial * real / ((1 - (1 + real) ** -years) * (1 + real)) / 12 : 0;
-  return { retired: true, yearsInRetirement: years, corpus, projectedSavings: financial, gap: Math.max(0, corpus - financial), moneyLastsYears: lasts, safeMonthly, expenseAtRetirement: netYearly, extraMonthlySip: 0, earliestRetirementAge: p.person.age };
+  return { retired: true, yearsToRetire: 0, yearsInRetirement: years, corpus, projectedSavings: financial, gap: Math.max(0, corpus - financial), moneyLastsYears: lasts, safeMonthly, expenseAtRetirement: netYearly, extraMonthlySip: 0, earliestRetirementAge: p.person.age };
 }
 
 export const fmt = (x) => Math.round(x).toLocaleString("en-IN");

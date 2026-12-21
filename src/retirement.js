@@ -29,6 +29,8 @@ export function retirementPlan(o) {
     extraMonthlySip: sipFor(gap, o.preReturn, yearsToRetire),
     extraYearlySaving: savingFor(gap, o.preReturn, yearsToRetire, o.due !== false),                       // I&R!C47
     extraFirstYearIfStepUp10: stepUpFirst(gap, o.preReturn, 0.10, yearsToRetire, o.due !== false),
+    // first monthly SIP that, raised 10% every year, builds the gap (month-by-month, exact)
+    extraMonthlySipStepUp10: yearsToRetire > 0 ? gap / projectSavings({ monthlySip: 1, stepUp: 0.10, annualReturn: o.preReturn, years: yearsToRetire }) : 0,
   };
   res.earliestRetirementAge = earliestRetirement(o);
   res.moneyLastsYears = yearsMoneyLasts({ corpus: onTrack, yearlyExpense: need.expenseAtRetirement, postReturn: o.postReturn, inflation: o.inflation });
