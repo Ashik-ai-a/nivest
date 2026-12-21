@@ -43,12 +43,9 @@ const STAGES = [
 const stage = () => state.person?.lifeStage || "single and working";
 const retired = () => stage() === "retired";
 const STEPS = [
-  { q: "How old are you?", hint: "This sets how long your money has to work.", fields: [["number", ["person", "age"], "years"]] },
-  { q: "Which describes you best?", hint: "So we only ask what matters to you.", chips: true },
-  { q: () => (retired() ? "How much comes in each month?" : "How much do you take home each month?"), hint: () => (retired() ? "Pension, rent, interest: everything that comes in." : "Your salary after tax and PF, as it lands in your bank. Add your partner's if you plan together."), fields: [["money", ["income", "monthlyTakeHome"]]] },
-  { q: "What do you spend in a month?", hint: "A rough number is fine. Do not include loan EMIs.", fields: [["money", ["expenses", "monthlyEssential"], "Must-pay: rent, food, bills, school fees"], ["money", ["expenses", "monthlyLifestyle"], "Everything else: eating out, shopping, trips"]] },
-  { q: "How much have you saved so far?", hint: "Leave a box empty if it is zero.", fields: [["money", ["assets", "savingsAccount"], "In bank accounts and FDs"], ["money", ["assets", "equityFunds"], "In mutual funds and shares"], ["money", ["assets", "ppfEpfNps"], "In PF, PPF and NPS"]] },
-  { q: "Do you have any loans or unpaid card bills?", hint: "Home, car, personal or education loans, or a credit card you do not pay in full.", yesno: "_hasDebt" },
+  { q: "How old are you?", hint: "That's it, just 3 questions. Add the rest later, only if you want.", fields: [["number", ["person", "age"], "years"]] },
+  { q: "What lands in your bank each month?", hint: "Salary after tax, or pension. A rough number is fine.", fields: [["money", ["income", "monthlyTakeHome"]]] },
+  { q: "And what do you spend in a month?", hint: "Rent, food, bills, fun: all of it, except loan EMIs.", fields: [["money", ["expenses", "monthlyEssential"]]] },
 ];
 let obi = 0;
 function moneyInput(path, label) {
@@ -104,16 +101,15 @@ function applyStage() {
 }
 function next() {
   if (obi === 0 && !(state.person?.age >= 18 && state.person.age <= 100)) { $("#obHint").textContent = "Please type your age (18 to 100)."; return; }
-  if (obi === 1 && !state.person?.lifeStage) { $("#obHint").textContent = "Pick the closest one."; return; }
-  if (obi === 2 && !state.income?.monthlyTakeHome && !["retired", "studying or first job"].includes(stage())) { $("#obHint").textContent = "Please add what you take home each month."; return; }
-  if (obi === 3 && !state.expenses?.monthlyEssential) { $("#obHint").textContent = "Please add your must-pay monthly spending."; return; }
-  if (obi === 5 && state._hasDebt === undefined) { $("#obHint").textContent = "Pick Yes or No."; return; }
+  if (obi === 2 && !state.expenses?.monthlyEssential) { $("#obHint").textContent = "Please add a rough monthly spend."; return; }
   if (obi < STEPS.length - 1) { obi++; renderStep(); return; }
+  if (!state.person.lifeStage) { setAt(state, ["person", "lifeStage"], Number(state.person.age) >= 60 ? "retired" : "single and working"); applyStage(); }
   state._onboarded = true; save(); show("plan"); renderPlan();
-  if (state._hasDebt) setTimeout(() => openSheet("debt"), 400);
 }
 $("#obNext").onclick = next;
 $("#obBack").onclick = () => { if (obi > 0) { obi--; renderStep(); } };
+
+$("#showFull").onclick = () => { const f = $("#plan").classList.toggle("full"); $("#showFull").textContent = f ? "Show less" : "See my full plan"; if (f) { revealOnScroll(document); $("#cards").scrollIntoView({ behavior: "smooth" }); } };
 
 // ---------- detail panels ("make your plan sharper") ----------
 const isList = (f) => Array.isArray(f) && f[0] === "list";
@@ -308,6 +304,7 @@ function renderPlan() {
   }
   const p = normalize(state).profile;
   hero(r, p);
+  $("#actCount").textContent = r.actions.length ? `${r.actions.length} moves, swipe →` : "";
   $("#actions").innerHTML = r.actions.map((a) => `<li class="rv"><div><span class="tag">${esc(a.tag || STEP[a.step])}</span><h4>${esc(a.title)}</h4><p>${esc(a.detail)}</p></div><div class="amt">${a.amount ? short(a.amount) : ""}</div></li>`).join("");
   $("#sharpen").innerHTML = sharpenCards();
   $("#sharpen").querySelectorAll(".sh").forEach((b) => (b.onclick = () => openSheet(b.dataset.k)));

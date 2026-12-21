@@ -1,6 +1,6 @@
 // Offline support: every file the app needs is stored on the phone after the first visit.
 // Nothing is sent anywhere; this only reads the app's own files. Bump VERSION when files change.
-const VERSION = "nv-v3";
+const VERSION = "nv-v5";
 const FILES = [
  "./",
  "index.html",

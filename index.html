@@ -19,7 +19,7 @@
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="#" id="home"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc4ff"/><stop offset="1" stop-color="#7fd3ab"/></linearGradient></defs><path d="M5 20V5l12.5 15V8" fill="none" stroke="url(#ng)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.5 3.2 21 8.4h-7z" fill="url(#ng)"/></svg><span class="wordmark">nivest</span></a>
+  <a class="brand" href="#" id="home"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#c6ff3d"/><g transform="rotate(-8 60 60)"><rect x="18" y="34" width="84" height="52" rx="14" fill="#0b0b0b"/><text x="60" y="72" text-anchor="middle" font-family="Sora" font-weight="800" font-size="34" fill="#c6ff3d">niv</text></g><circle cx="94" cy="30" r="9" fill="#ff5ca8"/></svg><span class="wordmark">nivest<i></i></span></a>
   <button class="btn small install" id="install" type="button" hidden>Install app</button>
   <span class="lock" title="Nothing you type leaves this device"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Stays on your phone</span></span>
 </header>
@@ -31,8 +31,8 @@
       <div>
         <p class="eyebrow tagline">invest. grow. prosper.</p>
         <h1 class="kin" data-kin>Know where your money is going.</h1>
-        <p class="lede">Answer six quick questions. Get a clear plan for savings, insurance, debt, goals and retirement, in simple words.</p>
-        <div class="hero-actions"><button class="btn primary big" id="start" type="button">Start, it takes 2 minutes</button><button class="btn ghost" id="sample" type="button">See an example</button></div>
+        <p class="lede">Answer 3 quick questions. Get a clear plan for savings, insurance, debt, goals and retirement, in simple words.</p>
+        <div class="hero-actions"><button class="btn primary big" id="start" type="button">Start, takes 30 seconds</button><button class="btn ghost" id="sample" type="button">See an example</button></div>
         <p class="scrollhint"><i></i>Scroll to live a whole life in 30 seconds</p>
       </div>
       <div class="hero-who" id="heroWho"><div class="glow"></div><span class="tag t1">Age 25 &middot; first SIP</span><span class="tag t2">Safety money &#10003;</span><span class="tag t3">Term cover &#10003;</span></div>
@@ -109,21 +109,22 @@
   </section>
 
   <section class="block">
-    <div class="block-head"><h2>What to do, in order</h2></div>
+    <div class="block-head"><h2>Your next moves</h2><p class="muted" id="actCount"></p></div>
     <ol id="actions" class="actions"></ol>
   </section>
 
   <section class="block">
-    <div class="block-head"><h2>Make your plan sharper</h2><p class="muted">The more you add, the better the advice. Tap any card.</p></div>
+    <div class="block-head"><h2>Make it sharper</h2><p class="muted">Optional. Tap one to add it.</p></div>
     <div id="sharpen" class="sharpen"></div>
   </section>
 
-  <section class="block">
+  <div class="block morebtn"><button class="btn primary" id="showFull" type="button">See my full plan</button></div>
+  <section class="block more">
     <div class="block-head"><h2>Your plan in detail</h2></div>
     <div id="cards" class="cards"></div>
   </section>
 
-  <section class="block" id="productsBlock">
+  <section class="block more" id="productsBlock">
     <div class="block-head"><h2>Compare real products</h2><p class="muted">Based on published figures only. We are not paid by anyone and do not sell anything.</p></div>
     <div id="products" class="cards"></div>
   </section>

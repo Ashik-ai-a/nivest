@@ -429,3 +429,24 @@ body { font-size: 15px; letter-spacing: -.005em; }
 .gw-chips .chip { padding: 10px 12px; font-size: 14px; } .gw-chips .chip small { font-size: 11px; }
 @media (max-width: 560px) { .gw-controls { grid-template-columns: 1fr; } .gw-chips .chip small { display: none; } }
 @media (prefers-reduced-motion: reduce) { .rv .chart .have, .rv .chart .haveFill, .rv .chart .pt, .rv .chart .need, .rv .chart .needDot, .rv .bar i, .rv .donut { opacity: 1; transform: none; stroke-dashoffset: 0; animation: none; } .gw.anim .gb { animation: none; } }
+
+/* ================= v4: simple first ================= */
+#plan:not(.full) .more { display: none; }
+.morebtn { text-align: center; padding-top: 0; }
+/* Next moves: swipe deck */
+.actions { display: flex; grid-template-columns: none; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x pan-y; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 8px; scrollbar-width: none; }
+.actions::-webkit-scrollbar { display: none; }
+.actions li { flex: 0 0 min(86%, 360px); scroll-snap-align: start; grid-template-columns: 1fr; min-height: 190px; align-content: start; }
+.actions li::before { font-size: 40px; font-weight: 500; color: var(--accent); }
+.actions .amt { grid-column: 1; text-align: left; font-size: 22px; font-weight: 500; }
+/* Sharper: one swipe row of chips */
+.sharpen { display: flex; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x proximity; gap: 10px; padding-bottom: 6px; scrollbar-width: none; }
+.sharpen::-webkit-scrollbar { display: none; }
+.sharpen .sh { flex: 0 0 170px; scroll-snap-align: start; }
+@media (max-width: 560px) { .sharpen { display: flex; } .actions li { grid-template-columns: 1fr; } }
+
+/* Brand: Sticker logo */
+.brand svg { width: 28px; height: 28px; }
+.brand svg path, .brand svg rect, .brand svg circle, .brand svg text { stroke: none; }
+.brand .wordmark { color: #c6ff3d; font-weight: 800; font-size: 20px; letter-spacing: -.04em; position: relative; }
+.brand .wordmark i { position: absolute; right: -8px; top: 5px; width: 6px; height: 6px; border-radius: 50%; background: #ff5ca8; }
